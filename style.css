@@ -478,3 +478,39 @@ footer {
   border: 1px solid #eee;
   font-size: 1rem;
 }
+
+/* ESTILOS FORMULARIO CHECKOUT */
+.checkout-content {
+  max-width: 500px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid #eee;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem;
+  background: #fafafa;
+  transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--primary);
+  background: white;
+  outline: none;
+}

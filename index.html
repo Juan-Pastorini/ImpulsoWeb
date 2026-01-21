@@ -53,8 +53,47 @@
           <p class="total-text">Total: $<span id="totalCarrito">0</span></p>
           <button id="seguirComprando" class="btn-seguir">Seguir Comprando</button>
           <button id="vaciarCarrito" class="btn-vaciar">Vaciar Carrito</button>
-          <button class="btn-comprar">Finalizar Compra</button>
+          <button class="btn-comprar" id="btnFinalizar">Finalizar Compra</button>
         </div>
+      </div>
+    </div>
+
+    <!-- MODAL FINALIZAR COMPRA (CHECKOUT) -->
+    <div class="cart-modal" id="checkoutModal">
+      <div class="cart-content checkout-content">
+        <span class="close-btn" id="closeCheckout">&times;</span>
+        <h2>Finalizar Compra</h2>
+        <form id="checkoutForm">
+          <div class="form-group">
+            <label>Nombre Completo</label>
+            <input type="text" placeholder="Juan Pérez" required>
+          </div>
+          <div class="form-group">
+            <label>Teléfono de contacto</label>
+            <input type="tel" placeholder="099 123 456" required>
+          </div>
+          <div class="form-group">
+            <label>Método de Envío</label>
+            <select required>
+              <option value="">Seleccionar...</option>
+              <option value="retiro">Retiro en agencia</option>
+              <option value="domicilio">Envío a domicilio</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Dirección (si corresponde)</label>
+            <input type="text" placeholder="Calle y número">
+          </div>
+          <div class="form-group">
+            <label>Forma de Pago</label>
+            <select required>
+              <option value="">Seleccionar...</option>
+              <option value="efectivo">Efectivo / Transferencia</option>
+              <option value="mercadopago">Mercado Pago</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-comprar">Confirmar Pedido</button>
+        </form>
       </div>
     </div>
   </header>

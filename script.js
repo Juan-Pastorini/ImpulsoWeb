@@ -12,6 +12,36 @@ const closeCart = document.getElementById('closeCart');
 const vaciarBtn = document.getElementById('vaciarCarrito');
 const seguirBtn = document.getElementById('seguirComprando');
 
+// Checkout modal elements
+const btnFinalizar = document.getElementById('btnFinalizar');
+const checkoutModal = document.getElementById('checkoutModal');
+const closeCheckout = document.getElementById('closeCheckout');
+const checkoutForm = document.getElementById('checkoutForm');
+
+/* abrir checkout */
+btnFinalizar.addEventListener('click', () => {
+  if (carrito.length === 0) {
+    alert("El carrito está vacío");
+    return;
+  }
+  cartModal.style.display = "none"; // Cerrar carrito
+  checkoutModal.style.display = "block"; // Abrir checkout
+});
+
+/* cerrar checkout */
+closeCheckout.addEventListener('click', () => {
+  checkoutModal.style.display = "none";
+});
+
+/* enviar pedido */
+checkoutForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  alert("¡Compra confirmada! Gracias por elegir Olita Uruguay.");
+  carrito = [];
+  mostrarCarrito();
+  checkoutModal.style.display = "none";
+});
+
 /* cerrar al hacer clic en seguir comprando */
 seguirBtn.addEventListener('click', () => {
   cartModal.style.display = "none";
@@ -88,6 +118,9 @@ closeCart.addEventListener("click", () => {
 window.addEventListener("click", (e) => {
   if (e.target === cartModal) {
     cartModal.style.display = "none";
+  }
+  if (e.target === checkoutModal) {
+    checkoutModal.style.display = "none";
   }
 });
 
