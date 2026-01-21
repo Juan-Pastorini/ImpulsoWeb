@@ -436,6 +436,18 @@ footer {
   transform: translateY(-5px);
 }
 
+.social-links a .fa-instagram:hover {
+  color: #E1306C;
+}
+
+.social-links a .fa-facebook:hover {
+  color: #1877F2;
+}
+
+.social-links a .fa-whatsapp:hover {
+  color: #25D366;
+}
+
 .copyright {
   font-size: 0.9rem;
   opacity: 0.7;
