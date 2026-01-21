@@ -208,8 +208,15 @@ main {
 
 @media (max-width: 900px) {
   .promo-banners {
-    grid-template-columns: 1fr;
-    /* Uno arriba del otro en móviles */
+    grid-template-columns: repeat(3, 1fr);
+    /* 3 en fila en mobile */
+    gap: 10px;
+  }
+
+  .banner-item {
+    height: 100px;
+    /* Menor altura para no quedar estirados */
+    border-radius: 12px;
   }
 }
 
@@ -486,6 +493,46 @@ footer {
 
 .social-links a .fa-whatsapp:hover {
   color: #25D366;
+}
+
+/* PAGINACIÓN */
+.pagination {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 40px;
+  padding: 20px;
+}
+
+.btn-pag {
+  background: var(--white);
+  border: 1px solid #eee;
+  padding: 10px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+  color: var(--text-dark);
+}
+
+.btn-pag:hover:not(:disabled) {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.btn-pag:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#infoPagina {
+  font-weight: 700;
+  color: var(--text-muted);
+  font-size: 1.1rem;
 }
 
 .copyright {

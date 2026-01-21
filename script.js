@@ -225,30 +225,90 @@ document.querySelectorAll('.banner-item img').forEach(img => {
 });
 
 
-// ===== BUSCADOR DE PRODUCTOS =====
-const searchInput = document.getElementById('searchInput');
-const productosCartas = document.querySelectorAll('.producto');
+// ===== PAGINACIÓN =====
+let paginaActual = 1;
+const productosPorPagina = 5;
+const todasLasCartas = Array.from(document.querySelectorAll('.producto'));
+const btnAnterior = document.getElementById('btnAnterior');
+const btnSiguiente = document.getElementById('btnSiguiente');
+const infoPagina = document.getElementById('infoPagina');
+const totalPaginas = Math.ceil(todasLasCartas.length / productosPorPagina);
+const paginationDiv = document.getElementById('pagination');
 
-searchInput.addEventListener('input', (e) => {
-  const term = e.target.value.toLowerCase().trim();
+function aplicarPaginacion() {
+  const inicio = (paginaActual - 1) * productosPorPagina;
+  const fin = inicio + productosPorPagina;
 
-  productosCartas.forEach(carta => {
-    const nombre = carta.querySelector('h3').textContent.toLowerCase();
-    const descripcion = carta.querySelector('p').textContent.toLowerCase();
-
-    if (nombre.includes(term) || descripcion.includes(term)) {
+  todasLasCartas.forEach((carta, index) => {
+    if (index >= inicio && index < fin) {
       carta.style.display = 'flex';
     } else {
       carta.style.display = 'none';
     }
   });
-});
+
+  if (infoPagina) infoPagina.textContent = `pag ${paginaActual}-${totalPaginas}`;
+  if (btnAnterior) btnAnterior.disabled = (paginaActual === 1);
+  if (btnSiguiente) btnSiguiente.disabled = (paginaActual === totalPaginas);
+}
+
+if (btnAnterior && btnSiguiente) {
+  btnAnterior.addEventListener('click', () => {
+    if (paginaActual > 1) {
+      paginaActual--;
+      aplicarPaginacion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+
+  btnSiguiente.addEventListener('click', () => {
+    if (paginaActual < totalPaginas) {
+      paginaActual++;
+      aplicarPaginacion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+}
+
+// Inicializar paginación al cargar
+aplicarPaginacion();
+
+
+// ===== BUSCADOR DE PRODUCTOS =====
+const searchInput = document.getElementById('searchInput');
+
+if (searchInput) {
+  searchInput.addEventListener('input', (e) => {
+    const term = e.target.value.toLowerCase().trim();
+
+    if (term === "") {
+      // Si el buscador está vacío, volvemos a la paginación
+      if (paginationDiv) paginationDiv.style.display = 'flex';
+      aplicarPaginacion();
+    } else {
+      // Si hay búsqueda, ocultamos la paginación y mostramos TODOS los resultados coincidentes
+      if (paginationDiv) paginationDiv.style.display = 'none';
+      todasLasCartas.forEach(carta => {
+        const nombre = carta.querySelector('h3').textContent.toLowerCase();
+        const descripcion = carta.querySelector('p').textContent.toLowerCase();
+
+        if (nombre.includes(term) || descripcion.includes(term)) {
+          carta.style.display = 'flex';
+        } else {
+          carta.style.display = 'none';
+        }
+      });
+    }
+  });
+}
 
 
 // ===== MENÚ HAMBURGUESA =====
 const menuBtn = document.getElementById("menuBtn");
 const menu = document.querySelector(".menu");
 
-menuBtn.addEventListener("click", () => {
-  menu.classList.toggle("activo");
-});
+if (menuBtn && menu) {
+  menuBtn.addEventListener("click", () => {
+    menu.classList.toggle("activo");
+  });
+}
