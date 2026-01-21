@@ -10,6 +10,12 @@ const cartBtn = document.getElementById('cartBtn');
 const cartModal = document.getElementById('cartModal');
 const closeCart = document.getElementById('closeCart');
 const vaciarBtn = document.getElementById('vaciarCarrito');
+const seguirBtn = document.getElementById('seguirComprando');
+
+/* cerrar al hacer clic en seguir comprando */
+seguirBtn.addEventListener('click', () => {
+  cartModal.style.display = "none";
+});
 
 /* mostrar carrito */
 function mostrarCarrito() {

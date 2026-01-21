@@ -336,7 +336,8 @@ main {
 }
 
 .btn-vaciar,
-.btn-comprar {
+.btn-comprar,
+.btn-seguir {
   width: 100%;
   padding: 16px;
   border-radius: 14px;
@@ -345,17 +346,22 @@ main {
   margin-bottom: 12px;
   transition: var(--transition);
   font-size: 1rem;
+  border: none;
+}
+
+.btn-seguir {
+  background: var(--bg-light);
+  color: var(--text-dark);
+  border: 1px solid #eee;
+}
+
+.btn-seguir:hover {
+  background: #eee;
 }
 
 .btn-vaciar {
   background: #f1f1f1;
   color: var(--text-muted);
-  border: none;
-}
-
-.btn-comprar {
-  background: var(--primary);
-  color: white;
   border: none;
 }
 
