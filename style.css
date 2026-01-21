@@ -33,7 +33,8 @@ body {
   left: 0;
   background: white;
   width: 200px;
-  display: none; /* oculto */
+  display: none;
+  /* oculto */
 }
 
 
@@ -44,14 +45,14 @@ body {
 
 
 .menu-btn {
-  position: absolute; 
-  left: 20px; 
-  top: 50%; 
-  transform: translateY(-50%); 
-  background: transparent; 
-  border: none; 
-  cursor: pointer; 
-  }
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
 
 
 .cart-btn {
@@ -66,26 +67,166 @@ body {
   cursor: pointer;
 }
 
-/* panel oculto */
-.cart-panel {
+/* MODAL CARRITO */
+.cart-modal {
   display: none;
-  position: absolute;
-  right: 0;
-  top: 120%;
-  background: white;
-  color: black;
-  width: 240px;
-  padding: 10px;
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-  font-size: 14px;
+  position: fixed;
   z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(5px);
+  animation: fadeIn 0.3s ease-out;
 }
 
-/* cuando el botón está activo */
-.cart-btn.activo .cart-panel {
-  display: block;
+.cart-content {
+  background-color: white;
+  margin: 5% auto;
+  padding: 30px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  animation: slideDown 0.3s ease-out;
 }
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 30px;
+  cursor: pointer;
+  color: #888;
+  transition: color 0.2s;
+}
+
+.close-btn:hover {
+  color: #c20000;
+}
+
+#listaCarrito {
+  list-style: none;
+  margin: 20px 0;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+  color: #333;
+  /* Forzar color oscuro */
+}
+
+.img-carrito {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 5px;
+  margin-right: 15px;
+}
+
+.cart-item-info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.cart-item-nombre {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.cart-item-precio {
+  font-size: 13px;
+  color: #666;
+}
+
+
+
+.btn-eliminar {
+  background: #ffeded;
+  color: #c20000;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: 0.2s;
+}
+
+.btn-eliminar:hover {
+  background: #c20000;
+  color: white;
+}
+
+.cart-footer {
+  margin-top: 20px;
+  border-top: 2px solid #eee;
+  padding-top: 20px;
+}
+
+.total-text {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  text-align: right;
+}
+
+.btn-vaciar,
+.btn-comprar {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: transform 0.2s;
+}
+
+.btn-vaciar {
+  background: #f0f0f0;
+  color: #666;
+}
+
+.btn-comprar {
+  background: #c20000;
+  color: white;
+}
+
+.btn-vaciar:hover,
+.btn-comprar:hover {
+  transform: scale(1.02);
+}
+
 
 
 
@@ -115,7 +256,7 @@ main {
   background: white;
   border-radius: 12px;
   padding: 15px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
 }
@@ -155,7 +296,7 @@ main {
   background: white;
   padding: 20px;
   border-radius: 12px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .descripcion-final textarea {

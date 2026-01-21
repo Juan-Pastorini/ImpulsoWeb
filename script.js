@@ -7,43 +7,83 @@ const lista = document.getElementById('listaCarrito');
 const totalElemento = document.getElementById('totalCarrito');
 const cartBtn = document.getElementById('cartBtn');
 
+const cartModal = document.getElementById('cartModal');
+const closeCart = document.getElementById('closeCart');
+const vaciarBtn = document.getElementById('vaciarCarrito');
+
 /* mostrar carrito */
 function mostrarCarrito() {
   lista.innerHTML = "";
+  let subtotal = 0;
 
-  carrito.forEach(producto => {
+  carrito.forEach((producto, index) => {
     const li = document.createElement("li");
-    li.textContent = `${producto.nombre} - $${producto.precio}`;
+    li.classList.add("cart-item");
+    li.innerHTML = `
+      <img src="${producto.imagen}" alt="${producto.nombre}" class="img-carrito">
+      <div class="cart-item-info">
+        <span class="cart-item-nombre">${producto.nombre}</span>
+        <span class="cart-item-precio">$${producto.precio.toLocaleString('es-UY')}</span>
+      </div>
+      <button class="btn-eliminar" onclick="eliminarDelCarrito(${index})">Eliminar</button>
+    `;
     lista.appendChild(li);
+    subtotal += producto.precio;
   });
 
-  totalElemento.textContent = total;
+  // Actualizamos el total global y el elemento en el DOM
+  total = subtotal;
+  totalElemento.textContent = total.toLocaleString('es-UY');
+  contadorElemento.textContent = carrito.length;
 }
+
+/* eliminar producto */
+window.eliminarDelCarrito = function (index) {
+  carrito.splice(index, 1);
+  mostrarCarrito();
+};
+
+/* vaciar carrito */
+vaciarBtn.addEventListener('click', () => {
+  carrito = [];
+  mostrarCarrito();
+});
 
 /* agregar productos */
 botones.forEach(boton => {
-  boton.addEventListener('click', () => {
-    const nombre = boton.dataset.nombre;
-    const precio = Number(boton.dataset.precio);
+  boton.addEventListener('click', (e) => {
+    // Usamos closest por si hay elementos hijos dentro del botón
+    const target = e.target.closest('.btn-carrito');
+    const nombre = target.dataset.nombre;
+    const precio = Number(target.dataset.precio || 0);
+    const imagen = target.dataset.imagen;
 
-    carrito.push({ nombre, precio });
-    total += precio;
+    if (!nombre) return;
 
-    contadorElemento.textContent = carrito.length;
+    carrito.push({ nombre, precio, imagen });
     mostrarCarrito();
+
+    // Abrir carrito al agregar
+    cartModal.style.display = "block";
   });
 });
 
 /* abrir / cerrar carrito */
-cartBtn.addEventListener("click", (e) => {
-  e.stopPropagation();
-  cartBtn.classList.toggle("activo");
+cartBtn.addEventListener("click", () => {
+  cartModal.style.display = "block";
+});
+
+closeCart.addEventListener("click", () => {
+  cartModal.style.display = "none";
 });
 
 /* cerrar al hacer click afuera */
-document.addEventListener("click", () => {
-  cartBtn.classList.remove("activo");
+window.addEventListener("click", (e) => {
+  if (e.target === cartModal) {
+    cartModal.style.display = "none";
+  }
 });
+
 
 
 
