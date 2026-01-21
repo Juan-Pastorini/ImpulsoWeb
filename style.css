@@ -46,7 +46,6 @@ body {
   letter-spacing: -1px;
 }
 
-/* BUTTONS IN HEADER */
 .menu-btn,
 .cart-btn {
   position: absolute;
@@ -69,10 +68,6 @@ body {
 
 .cart-btn {
   right: 20px;
-}
-
-.cart-btn i {
-  font-size: 1.4rem;
 }
 
 #contador {
@@ -125,7 +120,7 @@ body {
   padding-left: 30px;
 }
 
-/* PRODUCT GRID */
+/* MAIN CONTENT */
 main {
   padding: 120px 20px 60px;
   max-width: 1300px;
@@ -159,13 +154,11 @@ main {
   object-fit: cover;
   border-radius: 18px;
   margin-bottom: 20px;
-  background: #f1f1f1;
 }
 
 .producto h3 {
   font-size: 1.3rem;
   font-weight: 700;
-  color: var(--text-dark);
   margin-bottom: 10px;
 }
 
@@ -193,17 +186,15 @@ main {
   color: white;
   cursor: pointer;
   font-weight: 600;
-  font-size: 1rem;
   transition: var(--transition);
 }
 
 .btn-carrito:hover {
   background: var(--primary);
   transform: scale(1.02);
-  box-shadow: 0 10px 20px rgba(194, 0, 0, 0.2);
 }
 
-/* MODAL CARRITO */
+/* MODAL CARRITO - FIX SCROLL */
 .cart-modal {
   display: none;
   position: fixed;
@@ -212,20 +203,25 @@ main {
   top: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.4);
+  background-color: rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(8px);
+  overflow-y: auto;
+  /* Permite scroll si el modal entero es más alto que la pantalla */
 }
 
 .cart-content {
   background-color: var(--white);
-  margin: 5% auto;
-  padding: 40px;
+  margin: 5vh auto;
+  padding: 30px;
   border-radius: 30px;
   width: 90%;
   max-width: 550px;
   position: relative;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
-  animation: slideIn 0.4s ease-out;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  /* El modal no ocupará más del 90% de la pantalla */
 }
 
 @keyframes slideIn {
@@ -242,33 +238,35 @@ main {
 
 .close-btn {
   position: absolute;
-  top: 25px;
+  top: 20px;
   right: 25px;
   font-size: 2rem;
   cursor: pointer;
   color: var(--text-muted);
-  transition: var(--transition);
-}
-
-.close-btn:hover {
-  color: var(--primary);
 }
 
 #listaCarrito {
   list-style: none;
-  margin: 30px 0;
-  max-height: 450px;
+  margin: 20px 0;
   overflow-y: auto;
+  /* Habilita el scroll interno */
+  flex-grow: 1;
+  /* Permite que la lista ocupe el espacio disponible */
   padding-right: 10px;
 }
 
-/* Estilo del scrollbar */
+/* Scrollbar Style */
 #listaCarrito::-webkit-scrollbar {
   width: 6px;
 }
 
+#listaCarrito::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
 #listaCarrito::-webkit-scrollbar-thumb {
-  background: #eee;
+  background: var(--primary);
   border-radius: 10px;
 }
 
@@ -280,73 +278,66 @@ main {
 }
 
 .img-carrito {
-  width: 65px;
-  height: 65px;
+  width: 60px;
+  height: 60px;
   object-fit: cover;
   border-radius: 12px;
-  margin-right: 20px;
+  margin-right: 15px;
 }
 
 .cart-item-info {
+  flex-grow: 1;
   display: flex;
   flex-direction: column;
-  flex-grow: 1;
 }
 
 .cart-item-nombre {
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 0.95rem;
 }
 
 .cart-item-precio {
   color: var(--primary);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
 }
 
 .btn-eliminar {
   background: #fff0f0;
   color: var(--primary);
   border: none;
-  padding: 8px 15px;
-  border-radius: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
   cursor: pointer;
-  font-size: 0.85rem;
   font-weight: 600;
-  transition: var(--transition);
-}
-
-.btn-eliminar:hover {
-  background: var(--primary);
-  color: white;
+  font-size: 0.8rem;
 }
 
 .cart-footer {
-  margin-top: 30px;
+  margin-top: 20px;
   border-top: 2px solid #f9f9f9;
-  padding-top: 25px;
+  padding-top: 20px;
 }
 
 .total-text {
-  font-size: 1.8rem;
+  font-size: 1.6rem;
   font-weight: 800;
-  margin-bottom: 25px;
   text-align: right;
-  color: var(--text-dark);
+  margin-bottom: 20px;
 }
 
 .btn-vaciar,
 .btn-comprar,
 .btn-seguir {
   width: 100%;
-  padding: 16px;
-  border-radius: 14px;
+  padding: 15px;
+  border-radius: 12px;
   font-weight: 700;
   cursor: pointer;
-  margin-bottom: 12px;
-  transition: var(--transition);
-  font-size: 1rem;
+  margin-bottom: 10px;
   border: none;
+  font-size: 0.95rem;
+  transition: var(--transition);
 }
 
 .btn-seguir {
@@ -355,31 +346,27 @@ main {
   border: 1px solid #eee;
 }
 
-.btn-seguir:hover {
-  background: #eee;
-}
-
 .btn-vaciar {
   background: #f1f1f1;
   color: var(--text-muted);
-  border: none;
 }
 
-.btn-vaciar:hover {
-  background: #e5e5e5;
+.btn-comprar {
+  background: var(--primary);
+  color: white;
 }
 
 .btn-comprar:hover {
   transform: scale(1.02);
-  box-shadow: 0 15px 30px rgba(194, 0, 0, 0.3);
+  box-shadow: 0 10px 20px rgba(194, 0, 0, 0.2);
 }
 
 /* FOOTER */
 footer {
   background: var(--secondary);
   color: white;
-  padding: 60px 20px;
-  margin-top: 80px;
+  padding: 50px 20px;
+  margin-top: 60px;
 }
 
 .footer-content {
@@ -388,38 +375,26 @@ footer {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 30px;
+  gap: 20px;
 }
 
 .social-links {
   display: flex;
-  gap: 25px;
+  gap: 20px;
 }
 
 .social-links a {
   color: white;
-  font-size: 1.8rem;
+  font-size: 1.6rem;
   transition: var(--transition);
 }
 
 .social-links a:hover {
-  transform: translateY(-8px);
-}
-
-.social-links a .fa-instagram:hover {
-  color: #E1306C;
-}
-
-.social-links a .fa-facebook:hover {
-  color: #1877F2;
-}
-
-.social-links a .fa-whatsapp:hover {
-  color: #25D366;
+  transform: translateY(-5px);
 }
 
 .copyright {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   opacity: 0.7;
   font-weight: 300;
 }
@@ -431,28 +406,20 @@ footer {
   }
 }
 
-/* SECTION DESCRIPCION FINAL */
 .descripcion-final {
-  grid-column: 1 / -1;
-  background: var(--white);
+  max-width: 1300px;
+  margin: 30px auto;
+  background: white;
   padding: 40px;
   border-radius: 24px;
-  margin-top: 30px;
-}
-
-.descripcion-final h2 {
-  margin-bottom: 15px;
-  font-weight: 700;
 }
 
 .descripcion-final textarea {
   width: 100%;
-  height: 150px;
+  height: 120px;
   margin-top: 20px;
-  padding: 20px;
-  border-radius: 15px;
+  padding: 15px;
+  border-radius: 12px;
   border: 1px solid #eee;
-  background: #fafafa;
   font-size: 1rem;
-  resize: none;
 }
