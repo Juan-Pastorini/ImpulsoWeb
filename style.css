@@ -309,17 +309,61 @@ main {
 }
 
 footer {
-  position: relative;
-  bottom: 0;
-  left: 0;
-  width: 100%;
   background: #222;
   color: white;
-  padding: 15px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  padding: 30px 20px;
+  margin-top: 50px;
 }
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.social-links {
+  display: flex;
+  gap: 20px;
+}
+
+.social-links a {
+  color: white;
+  font-size: 24px;
+  transition: transform 0.3s, color 0.3s;
+  text-decoration: none;
+}
+
+.social-links a:hover {
+  transform: translateY(-5px);
+}
+
+.social-links a .fa-instagram:hover {
+  color: #E1306C;
+}
+
+.social-links a .fa-facebook:hover {
+  color: #1877F2;
+}
+
+.social-links a .fa-whatsapp:hover {
+  color: #25D366;
+}
+
+.copyright {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+@media (min-width: 768px) {
+  .footer-content {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
 
 .carrito {
   font-size: 22px;

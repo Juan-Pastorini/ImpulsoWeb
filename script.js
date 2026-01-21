@@ -47,6 +47,7 @@ window.eliminarDelCarrito = function (index) {
 vaciarBtn.addEventListener('click', () => {
   carrito = [];
   mostrarCarrito();
+  cartModal.style.display = "none";
 });
 
 /* agregar productos */
