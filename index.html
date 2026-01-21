@@ -7,6 +7,8 @@
   <title>Olita-Uruguay</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" type="image/png" href="assets/loggo.png">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
   <!-- Font Awesome para los iconos de redes sociales -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
@@ -25,7 +27,7 @@
       </ul>
     </nav>
     <button class="cart-btn" id="cartBtn">
-      🛒 <span id="contador">0</span>
+      <i class="fas fa-shopping-cart"></i> <span id="contador">0</span>
     </button>
 
     <div class="cart-modal" id="cartModal">
@@ -50,6 +52,7 @@
       <img src="assets/bebe.png" alt="Remera infantil">
       <h3>Remera Infantil</h3>
       <p>Suave algodón 100% para la piel del bebé.</p>
+      <span class="precio">$ 1.200</span>
       <button class="btn-carrito" data-nombre="Remera Infantil" data-precio="1200" data-imagen="assets/bebe.png">
         Agregar al carrito
       </button>
@@ -59,6 +62,7 @@
       <img src="assets/bd06d7d0d5436141d9ec510f8d00dfff.jpg" alt="Buzo infantil">
       <h3>Buzo Infantil</h3>
       <p>Abriga a los más pequeños con estilo.</p>
+      <span class="precio">$ 1.800</span>
       <button class="btn-carrito" data-nombre="Buzo Infantil" data-precio="1800"
         data-imagen="assets/bd06d7d0d5436141d9ec510f8d00dfff.jpg">
         Agregar al carrito
@@ -69,6 +73,7 @@
       <img src="assets/bebu.png" alt="Pantalón infantil">
       <h3>Pantalón Infantil</h3>
       <p>Cómodo y resistente para jugar sin parar.</p>
+      <span class="precio">$ 1.500</span>
       <button class="btn-carrito" data-nombre="Pantalón Infantil" data-precio="1500" data-imagen="assets/bebu.png">
         Agregar al carrito
       </button>
@@ -78,6 +83,7 @@
       <img src="assets/blusa.png" alt="Blusa infantil">
       <h3>Blusa Infantil</h3>
       <p>Diseño delicado para ocasiones especiales.</p>
+      <span class="precio">$ 1.350</span>
       <button class="btn-carrito" data-nombre="Blusa Infantil" data-precio="1350" data-imagen="assets/blusa.png">
         Agregar al carrito
       </button>
@@ -87,6 +93,7 @@
       <img src="assets/pantalonr.jpg" alt="Pantalón de jean">
       <h3>Pantalón de Jean</h3>
       <p>Un clásico infaltable en el ropero.</p>
+      <span class="precio">$ 1.900</span>
       <button class="btn-carrito" data-nombre="Pantalón de Jean" data-precio="1900" data-imagen="assets/pantalonr.jpg">
         Agregar al carrito
       </button>
@@ -96,6 +103,7 @@
       <img src="assets/lindo-nino-playa_624325-3998.avif" alt="Short de baño">
       <h3>Short de Baño</h3>
       <p>Ideal para los días de sol y playa.</p>
+      <span class="precio">$ 950</span>
       <button class="btn-carrito" data-nombre="Short de Baño" data-precio="950"
         data-imagen="assets/lindo-nino-playa_624325-3998.avif">
         Agregar al carrito
@@ -106,6 +114,7 @@
       <img src="assets/8d6f81324c81eb182970e64ce8e2600d.jpg" alt="Conjunto Verano">
       <h3>Conjunto Verano</h3>
       <p>Frescura y color para la temporada.</p>
+      <span class="precio">$ 2.200</span>
       <button class="btn-carrito" data-nombre="Conjunto Verano" data-precio="2200"
         data-imagen="assets/8d6f81324c81eb182970e64ce8e2600d.jpg">
         Agregar al carrito
@@ -116,6 +125,7 @@
       <img src="assets/bc58d1df3868b963f175a106190eb024.jpg" alt="Vestido Picnic">
       <h3>Vestido Picnic</h3>
       <p>Ligero y cómodo para tardes al aire libre.</p>
+      <span class="precio">$ 1.600</span>
       <button class="btn-carrito" data-nombre="Vestido Picnic" data-precio="1600"
         data-imagen="assets/bc58d1df3868b963f175a106190eb024.jpg">
         Agregar al carrito
