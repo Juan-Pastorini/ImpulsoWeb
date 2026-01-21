@@ -36,10 +36,37 @@ closeCheckout.addEventListener('click', () => {
 /* enviar pedido */
 checkoutForm.addEventListener('submit', (e) => {
   e.preventDefault();
-  alert("¡Compra confirmada! Gracias por elegir Olita Uruguay.");
-  carrito = [];
-  mostrarCarrito();
-  checkoutModal.style.display = "none";
+
+  // 1. Preparar los datos del carrito
+  const detallesPedido = carrito.map(prod => `• ${prod.nombre} - $${prod.precio}`).join('\n');
+  const totalPedido = `Total: $${total.toLocaleString('es-UY')}`;
+  const mensajeFinal = `${detallesPedido}\n\n${totalPedido}`;
+
+  // 2. Asignar al input oculto
+  document.getElementById('pedidoInput').value = mensajeFinal;
+
+  // 3. Enviar datos con Fetch (AJAX) para no redirigir
+  const formData = new FormData(checkoutForm);
+
+  fetch("https://formsubmit.co/ajax/juanpastorini07@gmail.com", {
+    method: "POST",
+    body: formData
+  })
+    .then(response => {
+      if (response.ok) {
+        alert("¡Recibimos tu pedido! Te llegará un correo de confirmación. Nos contactaremos pronto.");
+        carrito = [];
+        mostrarCarrito();
+        checkoutModal.style.display = "none";
+        checkoutForm.reset(); // Limpiar formulario
+      } else {
+        alert("Hubo un error al enviar el pedido. Por favor intenta nuevamente.");
+      }
+    })
+    .catch(error => {
+      console.error("Error:", error);
+      alert("Hubo un error de conexión.");
+    });
 });
 
 /* cerrar al hacer clic en seguir comprando */
