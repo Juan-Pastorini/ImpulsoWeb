@@ -40,7 +40,7 @@
         <li><a href="#">De 2 a 6 años</a></li>
         <li><a href="#">De 6 a 12 años</a></li>
         <li><a href="#">De 12 a 16 años</a></li>
-        <li><a href="#">Sobre Olita</a></li>
+        <li><a href="#" id="btnSobreOlita">Sobre Olita</a></li>
       </ul>
     </nav>
 
@@ -79,6 +79,10 @@
             <input type="tel" name="telefono" placeholder="099 123 456" required>
           </div>
           <div class="form-group">
+            <label>Correo Electrónico</label>
+            <input type="email" name="email" placeholder="juan@ejemplo.com" required>
+          </div>
+          <div class="form-group">
             <label>Método de Envío</label>
             <select name="envio" required>
               <option value="">Seleccionar...</option>
@@ -102,10 +106,40 @@
         </form>
       </div>
     </div>
+
+    <!-- MODAL SOBRE OLITA -->
+    <div class="cart-modal" id="aboutModal">
+      <div class="cart-content about-content">
+        <span class="close-btn" id="closeAbout">&times;</span>
+        <h2>Sobre Olita Uruguay</h2>
+        <div class="about-text">
+          <p><strong>¡Bienvenidos a Olita!</strong></p>
+          <p>Somos una tienda uruguaya dedicada a vestir a los más pequeños con amor, estilo y comodidad.</p>
+          <p>Nuestra misión es ofrecer prendas de alta calidad, seleccionadas especialmente para acompañar cada etapa
+            del crecimiento, desde los primeros meses hasta la adolescencia.</p>
+          <p>Creemos en la moda divertida, duradera y accesible.</p>
+          <br>
+          <p>📍 <strong>Ubicación:</strong> La Paloma, Rocha, Uruguay</p>
+          <p>🚚 <strong>Envíos:</strong> A todo el país</p>
+        </div>
+      </div>
+    </div>
   </header>
 
 
   <main>
+    <section class="promo-banners">
+      <div class="banner-item">
+        <img src="assets/8d6f81324c81eb182970e64ce8e2600d.jpg" alt="Promo 1">
+      </div>
+      <div class="banner-item">
+        <img src="assets/bc58d1df3868b963f175a106190eb024.jpg" alt="Promo 2">
+      </div>
+      <div class="banner-item">
+        <img src="assets/lindo-nino-playa_624325-3998.avif" alt="Promo 3">
+      </div>
+    </section>
+
     <div class="producto">
       <img src="assets/bebe.png" alt="Remera infantil">
       <h3>Remera Infantil</h3>

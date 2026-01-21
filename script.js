@@ -141,6 +141,27 @@ closeCart.addEventListener("click", () => {
   cartModal.style.display = "none";
 });
 
+// About Modal Elements
+const btnSobreOlita = document.getElementById('btnSobreOlita');
+const aboutModal = document.getElementById('aboutModal');
+const closeAbout = document.getElementById('closeAbout');
+
+/* abrir modal sobre olita */
+if (btnSobreOlita) {
+  btnSobreOlita.addEventListener('click', (e) => {
+    e.preventDefault();
+    aboutModal.style.display = "block";
+    menu.classList.remove("activo"); // Cerrar menú hamburguesa al abrir modal
+  });
+}
+
+/* cerrar modal sobre olita */
+if (closeAbout) {
+  closeAbout.addEventListener('click', () => {
+    aboutModal.style.display = "none";
+  });
+}
+
 /* cerrar al hacer click afuera */
 window.addEventListener("click", (e) => {
   if (e.target === cartModal) {
@@ -149,10 +170,59 @@ window.addEventListener("click", (e) => {
   if (e.target === checkoutModal) {
     checkoutModal.style.display = "none";
   }
+  if (e.target === aboutModal) {
+    aboutModal.style.display = "none";
+  }
 });
 
 
 
+
+
+// ===== BANNERS INTERACTIVOS (EFECTO HOVER PROPAGANDA) =====
+const poolImagenes = [
+  "assets/8d6f81324c81eb182970e64ce8e2600d.jpg",
+  "assets/bc58d1df3868b963f175a106190eb024.jpg",
+  "assets/lindo-nino-playa_624325-3998.avif",
+  "assets/bebe.png",
+  "assets/bd06d7d0d5436141d9ec510f8d00dfff.jpg",
+  "assets/bebu.png"
+];
+
+const banners = document.querySelectorAll('.banner-item');
+
+banners.forEach(banner => {
+  banner.addEventListener('mouseenter', () => {
+    const img = banner.querySelector('img');
+    let currentIndex = poolImagenes.indexOf(img.getAttribute('src'));
+
+    // Elegir la siguiente imagen de forma aleatoria para que siempre cambie
+    let nextIndex;
+    do {
+      nextIndex = Math.floor(Math.random() * poolImagenes.length);
+    } while (nextIndex === currentIndex);
+
+    // Efecto de propaganda: Flash de opacidad y zoom rápido
+    img.style.opacity = '0.3';
+    img.style.transform = 'scale(0.95)';
+
+    setTimeout(() => {
+      img.src = poolImagenes[nextIndex];
+      img.style.opacity = '1';
+      img.style.transform = 'scale(1.05)';
+
+      // Suavizar al tamaño final
+      setTimeout(() => {
+        img.style.transform = 'scale(1)';
+      }, 200);
+    }, 150);
+  });
+});
+
+// Configurar transiciones iniciales
+document.querySelectorAll('.banner-item img').forEach(img => {
+  img.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+});
 
 
 // ===== BUSCADOR DE PRODUCTOS =====
