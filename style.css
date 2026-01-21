@@ -35,8 +35,49 @@ body {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
   z-index: 1000;
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex: 1;
+  /* Ocupa el espacio de la izquierda */
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  background: var(--bg-light);
+  padding: 8px 15px;
+  border-radius: 12px;
+  gap: 10px;
+  width: 100%;
+  max-width: 250px;
+  transition: var(--transition);
+  border: 1px solid transparent;
+}
+
+.search-container:focus-within {
+  border-color: var(--primary);
+  background: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.search-container i {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.search-container input {
+  border: none;
+  background: none;
+  outline: none;
+  width: 100%;
+  font-size: 0.9rem;
+  color: var(--text-dark);
 }
 
 .title {
@@ -44,13 +85,15 @@ body {
   font-weight: 800;
   color: var(--primary);
   letter-spacing: -1px;
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+  /* Evita que el título se rompa en varias líneas */
 }
 
+/* BUTTONS IN HEADER */
 .menu-btn,
 .cart-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
   background: none;
   border: none;
   cursor: pointer;
@@ -60,14 +103,14 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  position: relative;
 }
 
-.menu-btn {
-  left: 20px;
-}
-
-.cart-btn {
-  right: 20px;
+.cart-btn-container {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  /* Alinea el carrito a la derecha */
 }
 
 #contador {

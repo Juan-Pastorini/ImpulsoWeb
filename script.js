@@ -95,6 +95,26 @@ window.addEventListener("click", (e) => {
 
 
 
+// ===== BUSCADOR DE PRODUCTOS =====
+const searchInput = document.getElementById('searchInput');
+const productosCartas = document.querySelectorAll('.producto');
+
+searchInput.addEventListener('input', (e) => {
+  const term = e.target.value.toLowerCase().trim();
+
+  productosCartas.forEach(carta => {
+    const nombre = carta.querySelector('h3').textContent.toLowerCase();
+    const descripcion = carta.querySelector('p').textContent.toLowerCase();
+
+    if (nombre.includes(term) || descripcion.includes(term)) {
+      carta.style.display = 'flex';
+    } else {
+      carta.style.display = 'none';
+    }
+  });
+});
+
+
 // ===== MENÚ HAMBURGUESA =====
 const menuBtn = document.getElementById("menuBtn");
 const menu = document.querySelector(".menu");

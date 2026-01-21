@@ -16,9 +16,24 @@
 <body>
 
   <header class="header">
-    <button class="menu-btn" id="menuBtn">
-      ☰
-    </button>
+    <div class="header-left">
+      <button class="menu-btn" id="menuBtn">
+        ☰
+      </button>
+      <div class="search-container">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Buscar productos...">
+      </div>
+    </div>
+
+    <h1 class="title">Olita</h1>
+
+    <div class="cart-btn-container">
+      <button class="cart-btn" id="cartBtn">
+        <i class="fas fa-shopping-cart"></i> <span id="contador">0</span>
+      </button>
+    </div>
+
     <nav class="menu">
       <ul>
         <li><a href="#">Inicio</a></li>
@@ -26,9 +41,6 @@
         <li><a href="#">Contacto</a></li>
       </ul>
     </nav>
-    <button class="cart-btn" id="cartBtn">
-      <i class="fas fa-shopping-cart"></i> <span id="contador">0</span>
-    </button>
 
     <div class="cart-modal" id="cartModal">
       <div class="cart-content">
@@ -43,8 +55,6 @@
         </div>
       </div>
     </div>
-
-    <h1 class="title">Olita</h1>
   </header>
 
 
@@ -132,14 +142,6 @@
         Agregar al carrito
       </button>
     </div>
-
-
-
-    <section class="descripcion-final">
-      <h2>Descripción final de la tienda</h2>
-      <p>Completá acá la info de envíos, pagos, cambios, etc.</p>
-      <textarea placeholder="Escribí aquí..."></textarea>
-    </section>
   </main>
 
 
