@@ -1,4 +1,4 @@
-let carrito = [];
+let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
 let total = 0;
 
 const botones = document.querySelectorAll('.btn-carrito');
@@ -98,7 +98,13 @@ function mostrarCarrito() {
   total = subtotal;
   totalElemento.textContent = total.toLocaleString('es-UY');
   contadorElemento.textContent = carrito.length;
+
+  // Guardar en localStorage cada vez que se muestra/actualiza
+  localStorage.setItem('carrito', JSON.stringify(carrito));
 }
+
+// Mostrar el carrito al cargar por si hay algo guardado
+mostrarCarrito();
 
 /* eliminar producto */
 window.eliminarDelCarrito = function (index) {
