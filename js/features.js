@@ -37,70 +37,92 @@ document.querySelectorAll('.banner-item img').forEach(img => {
 });
 
 
-// ===== PAGINACIÓN =====
+// ===== RENDERIZADO DINÁMICO, PAGINACIÓN Y BUSCADOR =====
 let paginaActual = 1;
-const productosPorPagina = 5;
-const todasLasCartas = Array.from(document.querySelectorAll('.producto'));
+const productosPorPagina = 6;
+let productosFiltrados = [...window.PRODUCTOS];
+
+const gridProductos = document.getElementById('gridProductos');
 const btnAnterior = document.getElementById('btnAnterior');
 const btnSiguiente = document.getElementById('btnSiguiente');
 const infoPagina = document.getElementById('infoPagina');
 const paginationDiv = document.getElementById('pagination');
+const searchInput = document.getElementById('searchInput');
 
-function aplicarPaginacion() {
-    if (!todasLasCartas.length) return;
-    const totalPaginas = Math.ceil(todasLasCartas.length / productosPorPagina);
+function renderizarProductos() {
+    if (!gridProductos) return;
+
+    gridProductos.innerHTML = "";
+
     const inicio = (paginaActual - 1) * productosPorPagina;
     const fin = inicio + productosPorPagina;
+    const productosVisibles = productosFiltrados.slice(inicio, fin);
 
-    todasLasCartas.forEach((carta, index) => {
-        carta.style.display = (index >= inicio && index < fin) ? 'flex' : 'none';
+    productosVisibles.forEach(prod => {
+        const div = document.createElement('div');
+        div.classList.add('producto');
+        div.innerHTML = `
+      <img src="${prod.imagen}" alt="${prod.nombre}">
+      <h3>${prod.nombre}</h3>
+      <p>${prod.descripcion}</p>
+      <span class="precio">$ ${prod.precio.toLocaleString('es-UY')}</span>
+      <button class="btn-carrito" 
+              data-nombre="${prod.nombre}" 
+              data-precio="${prod.precio}" 
+              data-imagen="${prod.imagen}">
+        Agregar al carrito
+      </button>
+    `;
+        gridProductos.appendChild(div);
     });
 
-    if (infoPagina) infoPagina.textContent = `pag ${paginaActual}-${totalPaginas}`;
+    actualizarControlesPaginacion();
+}
+
+function actualizarControlesPaginacion() {
+    const totalPaginas = Math.ceil(productosFiltrados.length / productosPorPagina);
+
+    if (infoPagina) infoPagina.textContent = `pag ${paginaActual}-${totalPaginas || 1}`;
     if (btnAnterior) btnAnterior.disabled = (paginaActual === 1);
-    if (btnSiguiente) btnSiguiente.disabled = (paginaActual === totalPaginas);
+    if (btnSiguiente) btnSiguiente.disabled = (paginaActual === totalPaginas || totalPaginas === 0);
+
+    if (paginationDiv) {
+        paginationDiv.style.display = productosFiltrados.length > productosPorPagina ? 'flex' : 'none';
+    }
 }
 
 if (btnAnterior && btnSiguiente) {
     btnAnterior.addEventListener('click', () => {
         if (paginaActual > 1) {
             paginaActual--;
-            aplicarPaginacion();
+            renderizarProductos();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
     });
 
     btnSiguiente.addEventListener('click', () => {
-        const totalPaginas = Math.ceil(todasLasCartas.length / productosPorPagina);
+        const totalPaginas = Math.ceil(productosFiltrados.length / productosPorPagina);
         if (paginaActual < totalPaginas) {
             paginaActual++;
-            aplicarPaginacion();
+            renderizarProductos();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
     });
 }
 
-// Inicializar paginación
-aplicarPaginacion();
-
-
-// ===== BUSCADOR =====
-const searchInput = document.getElementById('searchInput');
-
 if (searchInput) {
     searchInput.addEventListener('input', (e) => {
         const term = e.target.value.toLowerCase().trim();
 
-        if (term === "") {
-            if (paginationDiv) paginationDiv.style.display = 'flex';
-            aplicarPaginacion();
-        } else {
-            if (paginationDiv) paginationDiv.style.display = 'none';
-            todasLasCartas.forEach(carta => {
-                const nombre = carta.querySelector('h3').textContent.toLowerCase();
-                const descripcion = carta.querySelector('p').textContent.toLowerCase();
-                carta.style.display = (nombre.includes(term) || descripcion.includes(term)) ? 'flex' : 'none';
-            });
-        }
+        productosFiltrados = window.PRODUCTOS.filter(prod =>
+            prod.nombre.toLowerCase().includes(term) ||
+            prod.descripcion.toLowerCase().includes(term)
+        );
+
+        paginaActual = 1;
+        renderizarProductos();
     });
 }
+
+// Inicializar al cargar
+document.addEventListener('DOMContentLoaded', renderizarProductos);

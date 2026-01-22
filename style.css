@@ -168,6 +168,9 @@ main {
   padding: 120px 20px 60px;
   max-width: 1300px;
   margin: 0 auto;
+}
+
+#gridProductos {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 30px;

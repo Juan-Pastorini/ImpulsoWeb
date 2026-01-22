@@ -3,7 +3,6 @@ const cartModal = document.getElementById('cartModal');
 const closeCart = document.getElementById('closeCart');
 const vaciarBtn = document.getElementById('vaciarCarrito');
 const seguirBtn = document.getElementById('seguirComprando');
-const botonesAgregar = document.querySelectorAll('.btn-carrito');
 
 // Checkout
 const btnFinalizar = document.getElementById('btnFinalizar');
@@ -37,10 +36,10 @@ if (vaciarBtn) {
     });
 }
 
-// Agregar productos
-botonesAgregar.forEach(boton => {
-    boton.addEventListener('click', (e) => {
-        const target = e.target.closest('.btn-carrito');
+// Agregar productos (Usando Delegación de Eventos)
+document.addEventListener('click', (e) => {
+    const target = e.target.closest('.btn-carrito');
+    if (target) {
         const nombre = target.dataset.nombre;
         const precio = Number(target.dataset.precio || 0);
         const imagen = target.dataset.imagen;
@@ -50,7 +49,7 @@ botonesAgregar.forEach(boton => {
         window.carrito.push({ nombre, precio, imagen });
         window.mostrarCarrito();
         cartModal.style.display = "block";
-    });
+    }
 });
 
 // Checkout logic
