@@ -2,7 +2,7 @@
 
 ¡Bienvenido a **Olita**, la tienda online definitiva para la moda infantil en Uruguay! Este proyecto es una plataforma de e-commerce moderna, rápida y responsiva, diseñada especialmente para ofrecer una experiencia de compra fluida y encantadora.
 
-![Preview](https://via.placeholder.com/800x400?text=Olita+Uruguay+Preview)
+https://olita-shop.netlify.app
 
 ---
 
