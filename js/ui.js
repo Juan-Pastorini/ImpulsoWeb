@@ -77,7 +77,7 @@ if (checkoutForm) {
         document.getElementById('pedidoInput').value = mensajeFinal;
         const formData = new FormData(checkoutForm);
 
-        fetch("https://formsubmit.co/ajax/juanpastorini07@gmail.com", {
+        fetch("https://formsubmit.co/ajax/webimpulso.uy@gmail.com", {
             method: "POST",
             headers: {
                 'Content-Type': 'application/json',
