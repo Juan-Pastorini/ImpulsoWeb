@@ -4,12 +4,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Olita-Uruguay</title>
+  <title>Impulso Web | Páginas Web Profesionales</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
-  <!-- Font Awesome para los iconos de redes sociales -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
@@ -17,159 +17,148 @@
 
   <header class="header">
     <div class="header-left">
-      <button class="menu-btn" id="menuBtn">
-        ☰
-      </button>
-      <div class="search-container">
-        <i class="fas fa-search"></i>
-        <input type="text" id="searchInput" placeholder="Buscar productos...">
-      </div>
+      <h1 class="title">Impulso<span>Web</span></h1>
+      <nav class="nav-links">
+        <a href="#">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#" id="btnSobreImpulsoWeb">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
     </div>
-
-    <h1 class="title">Olita</h1>
 
     <div class="cart-btn-container">
-      <button class="cart-btn" id="cartBtn">
-        <i class="fas fa-shopping-cart"></i> <span id="contador">0</span>
+      <button class="btn-cta" id="cartBtn">
+        <i class="fas fa-paper-plane"></i> Solicitar Presupuesto <span id="contador" style="display:none">0</span>
       </button>
     </div>
 
-    <nav class="menu">
-      <ul>
-        <li><a href="#">De 0 a 24 meses</a></li>
-        <li><a href="#">De 2 a 6 años</a></li>
-        <li><a href="#">De 6 a 12 años</a></li>
-        <li><a href="#">De 12 a 16 años</a></li>
-        <li><a href="#" id="btnSobreOlita">Sobre Olita</a></li>
-      </ul>
-    </nav>
-
-    <div class="cart-modal" id="cartModal">
-      <div class="cart-content">
-        <span class="close-btn" id="closeCart">&times;</span>
-        <h2>Tu Carrito</h2>
-        <ul id="listaCarrito"></ul>
-        <div class="cart-footer">
-          <p class="total-text">Total: $<span id="totalCarrito">0</span></p>
-          <button id="seguirComprando" class="btn-seguir">Seguir Comprando</button>
-          <button id="vaciarCarrito" class="btn-vaciar">Vaciar Carrito</button>
-          <button class="btn-comprar" id="btnFinalizar">Finalizar Compra</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- MODAL FINALIZAR COMPRA (CHECKOUT) -->
-    <div class="cart-modal" id="checkoutModal">
-      <div class="cart-content checkout-content">
-        <span class="close-btn" id="closeCheckout">&times;</span>
-        <h2>Finalizar Compra</h2>
-        <form id="checkoutForm" action="https://formsubmit.co/juanpastorini07@gmail.com" method="POST">
-          <!-- Configuración FormSubmit -->
-          <input type="hidden" name="_subject" value="Nuevo Pedido Web - Olita">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="pedido_detalle" id="pedidoInput">
-
-          <div class="form-group">
-            <label>Nombre Completo</label>
-            <input type="text" name="nombre" placeholder="Juan Pérez" required>
-          </div>
-          <div class="form-group">
-            <label>Teléfono de contacto</label>
-            <input type="tel" name="telefono" placeholder="099 123 456" required>
-          </div>
-          <div class="form-group">
-            <label>Correo Electrónico</label>
-            <input type="email" name="email" placeholder="juan@ejemplo.com" required>
-          </div>
-          <div class="form-group">
-            <label>Método de Envío</label>
-            <select name="envio" required>
-              <option value="">Seleccionar...</option>
-              <option value="retiro">Retiro en agencia</option>
-              <option value="domicilio">Envío a domicilio</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Dirección (si corresponde)</label>
-            <input type="text" name="direccion" placeholder="Calle y número">
-          </div>
-          <div class="form-group">
-            <label>Forma de Pago</label>
-            <select name="pago" required>
-              <option value="">Seleccionar...</option>
-              <option value="efectivo">Efectivo / Transferencia</option>
-              <option value="mercadopago">Mercado Pago</option>
-            </select>
-          </div>
-          <button type="submit" class="btn-comprar">Confirmar Pedido</button>
-        </form>
-      </div>
-    </div>
-
-    <!-- MODAL SOBRE OLITA -->
-    <div class="cart-modal" id="aboutModal">
-      <div class="cart-content about-content">
-        <span class="close-btn" id="closeAbout">&times;</span>
-        <h2>Sobre Olita Uruguay</h2>
-        <div class="about-text">
-          <p><strong>¡Bienvenidos a Olita!</strong></p>
-          <p>Somos una tienda uruguaya dedicada a vestir a los más pequeños con amor, estilo y comodidad.</p>
-          <p>Nuestra misión es ofrecer prendas de alta calidad, seleccionadas especialmente para acompañar cada etapa
-            del crecimiento, desde los primeros meses hasta la adolescencia.</p>
-          <p>Creemos en la moda divertida, duradera y accesible.</p>
-          <br>
-          <p>📍 <strong>Ubicación:</strong> La Paloma, Rocha, Uruguay</p>
-          <p>🚚 <strong>Envíos:</strong> A todo el país</p>
-        </div>
-      </div>
-    </div>
+    <!-- Hidden original menu button for logic compatibility -->
+    <button id="menuBtn" style="display:none"></button>
+    <div class="menu" style="display:none"></div>
   </header>
 
+  <section class="hero">
+    <h2>Páginas web profesionales para hacer crecer tu negocio</h2>
+    <p>Ayudamos a empresas y emprendedores a destacar en el mundo digital con diseños modernos, rápidos y orientados a resultados.</p>
+    <div class="hero-cta-group">
+        <a href="#servicios" class="btn-hero">Ver Servicios</a>
+        <a href="https://wa.me/598098808998" target="_blank" class="btn-outline">Hablar con un experto</a>
+    </div>
+  </section>
 
-  <main>
-    <section class="promo-banners">
-      <div class="banner-item">
-        <img src="assets/8d6f81324c81eb182970e64ce8e2600d.jpg" alt="Promo 1">
-      </div>
-      <div class="banner-item">
-        <img src="assets/bc58d1df3868b963f175a106190eb024.jpg" alt="Promo 2">
-      </div>
-      <div class="banner-item">
-        <img src="assets/lindo-nino-playa_624325-3998.avif" alt="Promo 3">
-      </div>
-    </section>
-
+  <main id="servicios">
+    <span class="section-tag">Nuestras Soluciones</span>
+    <h3 class="section-title">Servicios diseñados para tu éxito</h3>
+    
     <div id="gridProductos">
-      <!-- Los productos se cargan dinámicamente desde js/products.js -->
-    </div>
-
-    <div class="pagination" id="pagination">
-      <button id="btnAnterior" class="btn-pag" disabled>Anterior</button>
-      <span id="infoPagina">pag</span>
-      <button id="btnSiguiente" class="btn-pag">Siguiente</button>
-    </div>
-
-    <!-- BOTÓN WHATSAPP DIRECTO -->
-    <div class="whatsapp-contact-container">
-      <a href="https://wa.me/598098808998" target="_blank" class="btn-whatsapp-direct">
-        <i class="fab fa-whatsapp"></i> Hablar con un vendedor
-      </a>
+      <!-- Los servicios se cargan dinámicamente desde js/products.js -->
     </div>
   </main>
 
-
-  <footer>
-    <div class="footer-content">
-      <span class="copyright">© 2026 Olita Uruguay - Tienda Infantil</span>
-      <div class="social-links">
-        <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-        <a href="https://wa.me/598098808998" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  <!-- MODAL SOLICITAR PRESUPUESTO (Original Cart Modal) -->
+  <div class="cart-modal" id="cartModal">
+    <div class="cart-content">
+      <span class="close-btn" id="closeCart">&times;</span>
+      <h2>Tu Selección</h2>
+      <ul id="listaCarrito"></ul>
+      <div class="cart-footer">
+        <p class="total-text" style="display:none">Total: $<span id="totalCarrito">0</span></p>
+        <button id="btnFinalizar" class="btn-hero" style="width:100%">Continuar con la solicitud</button>
+        <button id="vaciarCarrito" class="btn-outline" style="width:100%; margin-top: 1rem; border:none">Limpiar selección</button>
+        <button id="seguirComprando" style="display:none"></button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL FORMULARIO DE CONTACTO (Original Checkout) -->
+  <div class="cart-modal" id="checkoutModal">
+    <div class="cart-content">
+      <span class="close-btn" id="closeCheckout">&times;</span>
+      <h2>Solicitar Información</h2>
+      <form id="checkoutForm" action="https://formsubmit.co/juanpastorini07@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Nueva Solicitud - Impulso Web">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="pedido_detalle" id="pedidoInput">
+
+        <div class="form-group">
+          <label>Nombre Completo</label>
+          <input type="text" name="nombre" placeholder="Tu nombre" required>
+        </div>
+        <div class="form-group">
+          <label>WhatsApp / Teléfono</label>
+          <input type="tel" name="telefono" placeholder="099 123 456" required>
+        </div>
+        <div class="form-group">
+          <label>Email Corporativo</label>
+          <input type="email" name="email" placeholder="hola@tunegocio.com" required>
+        </div>
+        <div class="form-group">
+            <label>Mensaje (Opcional)</label>
+            <textarea name="mensaje" placeholder="Contanos sobre tu proyecto..." style="width:100%; border-radius:10px; border:1px solid #eee; padding:1rem; height:100px; font-family:inherit;"></textarea>
+        </div>
+        <button type="submit" class="btn-hero" style="width:100%; border:none; cursor:pointer">Enviar solicitud</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL SOBRE NOSOTROS -->
+  <div class="cart-modal" id="aboutModal">
+    <div class="cart-content">
+      <span class="close-btn" id="closeAbout">&times;</span>
+      <h2>Impulso Web</h2>
+      <div class="about-text">
+        <p><strong>Transformamos ideas en realidades digitales.</strong></p>
+        <p>Somos un equipo apasionado por la tecnología y el diseño, enfocado en brindar soluciones web que no solo se vean bien, sino que funcionen de manera excelente.</p>
+        <p>Nuestra misión es empoderar a los negocios locales con herramientas digitales de primer nivel.</p>
+        <br>
+        <p><i class="fas fa-map-marker-alt"></i> Rocha, Uruguay</p>
+        <p><i class="fas fa-check-circle"></i> Disponibilidad para proyectos en todo el mundo.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer id="contacto">
+    <div class="footer-grid">
+        <div class="footer-info">
+            <img src="assets/impulso_logo.png" alt="Impulso Web Logo" class="footer-logo">
+            <p>Expertos en desarrollo web y estrategias digitales para negocios que buscan el siguiente nivel.</p>
+            <div class="social-links">
+                <a href="https://www.instagram.com/accounts/onetap/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=61578539038471" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="https://wa.me/598098808998" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <div class="footer-links">
+            <h4>Enlaces</h4>
+            <ul>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#">Portafolio</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </div>
+        <div class="footer-links">
+            <h4>Contacto</h4>
+            <ul>
+                <li><a href="mailto:hola@impulsoweb.com">hola@impulsoweb.com</a></li>
+                <li><a href="tel:598098808998">+598 098 808 998</a></li>
+                <li>Rocha, Uruguay</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="copyright-bar">
+        <span>© 2026 Impulso Web. Todos los derechos reservados.</span>
+        <span>Desarrollado con pasión.</span>
     </div>
   </footer>
 
+  <div class="whatsapp-contact-container">
+    <a href="https://wa.me/598098808998" target="_blank" class="btn-whatsapp-direct">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+  </div>
 
   <script src="js/products.js"></script>
   <script src="js/cart.js"></script>

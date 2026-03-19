@@ -1,6 +1,6 @@
-# 🌊 Olita Uruguay - Tienda Infantil
+# 🌊 Impulso Web - Tienda Infantil
 
-¡Bienvenido a **Olita**, la tienda online definitiva para la moda infantil en Uruguay! Este proyecto es una plataforma de e-commerce moderna, rápida y responsiva, diseñada especialmente para ofrecer una experiencia de compra fluida y encantadora.
+¡Bienvenido a **Impulso Web**, la tienda online definitiva para la moda infantil en Uruguay! Este proyecto es una plataforma de e-commerce moderna, rápida y responsiva, diseñada especialmente para ofrecer una experiencia de compra fluida y encantadora.
 
 https://olita-shop.netlify.app
 
@@ -33,7 +33,7 @@ https://olita-shop.netlify.app
 ## 📂 Estructura del Proyecto
 
 ```text
-Olita/
+Impulso Web/
 ├── assets/          # Imágenes de productos y recursos visuales
 ├── js/              # Lógica modularizada
 │   ├── products.js  # "Base de datos" de productos
@@ -61,7 +61,7 @@ Este es un proyecto **Vanilla Web**, por lo que no requiere compilación ni depe
 
 - **Sede**: La Paloma, Rocha, Uruguay.
 - **WhatsApp**: [+598 098 808 998](https://wa.me/598098808998)
-- **Instagram**: [@olita.uy](https://instagram.com)
+- **Instagram**: [@impulsoweb.uy](https://instagram.com)
 
 ---
 
