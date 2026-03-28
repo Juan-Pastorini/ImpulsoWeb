@@ -35,23 +35,7 @@ if (vaciarBtn) {
 }
 
 // Delegación para agregar servicios
-document.addEventListener('click', (e) => {
-    const target = e.target.closest('.btn-carrito');
-    if (target) {
-        const nombre = target.dataset.nombre;
-        const imagen = target.dataset.imagen;
-
-        if (!nombre) return;
-
-        // Check if already in list
-        const exists = window.carrito.some(item => item.nombre === nombre);
-        if (!exists) {
-            window.carrito.push({ nombre, precio: 0, imagen });
-            window.mostrarCarrito();
-        }
-        cartModal.style.display = "block";
-    }
-});
+// Cart logic has been removed to prioritize direct WhatsApp contact
 
 // Checkout logic (Service Inquiry)
 if (btnFinalizar) {

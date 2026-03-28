@@ -16,12 +16,12 @@ function renderizarProductos() {
               <div class="producto-content">
                 <h3>${prod.nombre}</h3>
                 <p>${prod.descripcion}</p>
-                <button class="btn-carrito" 
-                        data-nombre="${prod.nombre}" 
-                        data-precio="${prod.precio}" 
-                        data-imagen="${prod.imagen}">
-                  Me interesa
-                </button>
+                <a href="https://wa.me/598098808998?text=Hola,%20me%20interesa%20el%20servicio%20de%20${encodeURIComponent(prod.nombre)}"
+                   target="_blank"
+                   class="btn-carrito" 
+                   style="text-decoration: none; text-align: center; display: inline-flex; justify-content: center; align-items: center; gap: 0.5rem;">
+                  <i class="fab fa-whatsapp" style="font-size: 1.2rem;"></i> Consultar
+                </a>
               </div>
             `;
             gridProductos.appendChild(div);
