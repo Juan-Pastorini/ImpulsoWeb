@@ -5,6 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Impulso Web | Páginas Web Profesionales</title>
+  <meta name="description" content="Creamos páginas web profesionales, tiendas online y estrategias digitales para hacer crecer tu negocio. Rocha, Uruguay.">
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <!-- Google Fonts -->
@@ -21,170 +22,298 @@
       <nav class="nav-links">
         <a href="#">Inicio</a>
         <a href="#servicios">Servicios</a>
-        <a href="#" id="btnSobreImpulsoWeb">Nosotros</a>
+        <a href="#proceso">Cómo Trabajamos</a>
+        <a href="#precios">Precios</a>
+        <a href="#nosotros">Nosotros</a>
         <a href="#contacto">Contacto</a>
       </nav>
     </div>
 
-    <div class="cart-btn-container">
-      <a href="https://wa.me/598098808998?text=Hola,%20me%20gustar%C3%ADa%20solicitar%20una%20demo%20gratuita" target="_blank" class="btn-cta">
-        <i class="fas fa-desktop"></i> Solicitar demo gratuita
+    <div class="header-right">
+      <a href="https://wa.me/598098808998?text=Hola%20Impulso%20Web%2C%20me%20interesa%20conocer%20más%20sobre%20sus%20servicios." target="_blank" class="btn-cta">
+        <i class="fab fa-whatsapp"></i> Solicitar Presupuesto
       </a>
+      <!-- Hamburger -->
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menú">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </div>
-
-    <!-- Hidden original menu button for logic compatibility -->
-    <button id="menuBtn" style="display:none"></button>
-    <div class="menu" style="display:none"></div>
   </header>
 
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <nav class="mobile-nav" id="mobileMenu">
+    <a href="#">Inicio</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#proceso">Proceso</a>
+    <a href="#precios">Precios</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <!-- HERO -->
   <section class="hero">
-    <h2>Creamos páginas web profesionales para negocios que quieren crecer y destacar online</h2>
-    <p>Diseños modernos, rápidos y pensados para facilitar el contacto con tus clientes</p>
-    <div class="hero-cta-group">
-        <a href="https://wa.me/598098808998?text=Hola,%20me%20gustar%C3%ADa%20solicitar%20una%20demo%20gratuita" target="_blank" class="btn-hero">Solicitar demo gratuita</a>
-        <a href="https://wa.me/598098808998?text=Hola,%20quisiera%20m%C3%A1s%20informaci%C3%B3n" target="_blank" class="btn-outline">Hablar por WhatsApp</a>
+    <div class="hero-badge reveal">
+      <i class="fas fa-bolt"></i> Desarrollo web profesional
     </div>
-  </section>
-
-  <section class="beneficios" id="beneficios">
-    <div class="beneficios-grid">
-      <div class="beneficio-card">
-        <div class="icon-circle"><i class="fas fa-pen-nib"></i></div>
-        <h4>Diseño profesional y moderno</h4>
-      </div>
-      <div class="beneficio-card">
-        <div class="icon-circle"><i class="fas fa-mobile-alt"></i></div>
-        <h4>Adaptado a celulares</h4>
-      </div>
-      <div class="beneficio-card">
-        <div class="icon-circle"><i class="fas fa-rocket"></i></div>
-        <h4>Entrega rápida</h4>
-      </div>
-      <div class="beneficio-card">
-        <div class="icon-circle"><i class="fas fa-laptop-code"></i></div>
-        <h4>Demo sin costo</h4>
-      </div>
+    <h2 class="reveal">Creamos la web que tu negocio <span class="gradient-text">necesita</span></h2>
+    <p class="reveal">Diseños modernos, rápidos y orientados a resultados. Ayudamos a empresas y emprendedores a destacar en el mundo digital.</p>
+    <div class="hero-cta-group reveal">
+        <a href="#servicios" class="btn-hero">Ver Servicios <i class="fas fa-arrow-right"></i></a>
+        <a href="https://wa.me/598098808998" target="_blank" class="btn-outline"><i class="fab fa-whatsapp"></i> Hablar con un experto</a>
     </div>
-  </section>
-
-  <section class="ejemplos" id="ejemplos">
-    <span class="section-tag">Nuestros Trabajos</span>
-    <h3 class="section-title">Ejemplos de páginas</h3>
-    <div class="ejemplos-grid">
-      <div class="ejemplo-card">
-        <div class="browser-mockup">
-          <div class="browser-header">
-            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-          </div>
-          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Ejemplo Barbería">
+    <div class="hero-stats reveal">
+      <div class="hero-stat">
+        <i class="fas fa-code"></i>
+        <div>
+          <strong>Código Limpio</strong>
+          <span>Desarrollo profesional</span>
         </div>
-        <h4>Barbería / Salón</h4>
-        <a href="https://wa.me/598098808998?text=Hola,%20me%20gust%C3%B3%20el%20ejemplo%20de%20la%20barber%C3%ADa" target="_blank" class="btn-whatsapp-secundario"><i class="fab fa-whatsapp"></i> Me interesa este estilo</a>
       </div>
-      <div class="ejemplo-card">
-        <div class="browser-mockup">
-          <div class="browser-header">
-            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-          </div>
-          <img src="https://images.unsplash.com/photo-1414235077428-338988a2e8c0?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Ejemplo Restaurante">
+      <div class="hero-stat">
+        <i class="fas fa-mobile-alt"></i>
+        <div>
+          <strong>100% Responsive</strong>
+          <span>Todos los dispositivos</span>
         </div>
-        <h4>Gastronomía</h4>
-        <a href="https://wa.me/598098808998?text=Hola,%20me%20gust%C3%B3%20el%20ejemplo%20del%20restaurante" target="_blank" class="btn-whatsapp-secundario"><i class="fab fa-whatsapp"></i> Me interesa este estilo</a>
       </div>
-      <div class="ejemplo-card">
-        <div class="browser-mockup">
-          <div class="browser-header">
-            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-          </div>
-          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Ejemplo Servicios Profesionales">
+      <div class="hero-stat">
+        <i class="fas fa-rocket"></i>
+        <div>
+          <strong>Ultra Rápido</strong>
+          <span>Performance optimizado</span>
         </div>
-        <h4>Servicios Profesionales</h4>
-        <a href="https://wa.me/598098808998?text=Hola,%20me%20gust%C3%B3%20el%20ejemplo%20de%20servicios" target="_blank" class="btn-whatsapp-secundario"><i class="fab fa-whatsapp"></i> Me interesa este estilo</a>
       </div>
     </div>
   </section>
 
+  <!-- SERVICIOS -->
   <main id="servicios">
-    <span class="section-tag">Soluciones web para negocios</span>
-    <h3 class="section-title">Nos encargamos de todo el proceso</h3>
-    
+    <span class="section-tag reveal">Nuestras Soluciones</span>
+    <h3 class="section-title reveal">Servicios diseñados para tu éxito</h3>
+
     <div id="gridProductos">
-      <!-- Los servicios se cargan dinámicamente desde js/products.js -->
+      <!-- Los servicios se cargan dinámicamente desde js/features.js -->
     </div>
   </main>
 
-  <!-- MODAL SOLICITAR PRESUPUESTO (Original Cart Modal) -->
-  <div class="cart-modal" id="cartModal">
-    <div class="cart-content">
-      <span class="close-btn" id="closeCart">&times;</span>
-      <h2>Tu Selección</h2>
-      <ul id="listaCarrito"></ul>
-      <div class="cart-footer">
-        <p class="total-text" style="display:none">Total: $<span id="totalCarrito">0</span></p>
-        <button id="btnFinalizar" class="btn-hero" style="width:100%">Continuar con la solicitud</button>
-        <button id="vaciarCarrito" class="btn-outline" style="width:100%; margin-top: 1rem; border:none">Limpiar selección</button>
-        <button id="seguirComprando" style="display:none"></button>
+  <!-- CÓMO TRABAJAMOS -->
+  <section class="proceso-section" id="proceso">
+    <div class="proceso-container">
+      <span class="section-tag reveal">Cómo Trabajamos</span>
+      <h3 class="section-title reveal">Tu proyecto, paso a paso</h3>
+
+      <div class="proceso-grid">
+        <div class="proceso-step reveal">
+          <div class="paso-numero">01</div>
+          <div class="paso-icon"><i class="fas fa-comments"></i></div>
+          <h4>Consultamos</h4>
+          <p>Escuchamos tus necesidades y objetivos. Entendemos tu negocio para diseñar la mejor estrategia digital.</p>
+        </div>
+        <div class="proceso-step reveal">
+          <div class="paso-numero">02</div>
+          <div class="paso-icon"><i class="fas fa-pencil-ruler"></i></div>
+          <h4>Diseñamos</h4>
+          <p>Creamos prototipos y diseños personalizados. Te presentamos opciones hasta encontrar el estilo perfecto.</p>
+        </div>
+        <div class="proceso-step reveal">
+          <div class="paso-numero">03</div>
+          <div class="paso-icon"><i class="fas fa-code"></i></div>
+          <h4>Desarrollamos</h4>
+          <p>Construimos tu sitio con las mejores tecnologías. Código limpio, rápido y optimizado para buscadores.</p>
+        </div>
+        <div class="proceso-step reveal">
+          <div class="paso-numero">04</div>
+          <div class="paso-icon"><i class="fas fa-rocket"></i></div>
+          <h4>Lanzamos</h4>
+          <p>Publicamos tu web y te capacitamos para que puedas gestionarla. Seguimos a tu lado con soporte continuo.</p>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- MODAL FORMULARIO DE CONTACTO (Original Checkout) -->
-  <div class="cart-modal" id="checkoutModal">
-    <div class="cart-content">
-      <span class="close-btn" id="closeCheckout">&times;</span>
-      <h2>Solicitar Información</h2>
-      <form id="checkoutForm" action="https://formsubmit.co/juanpastorini07@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="Nueva Solicitud - Impulso Web">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="pedido_detalle" id="pedidoInput">
+  <!-- PRECIOS -->
+  <section class="precios-section" id="precios">
+    <div class="precios-container">
+      <span class="section-tag reveal">Planes y Precios</span>
+      <h3 class="section-title reveal">Encuentra el plan ideal para tu negocio</h3>
 
-        <div class="form-group">
-          <label>Nombre Completo</label>
-          <input type="text" name="nombre" placeholder="Tu nombre" required>
+      <div class="pricing-grid">
+        <!-- PLAN LANDING PAGE -->
+        <div class="pricing-card reveal">
+          <div class="pricing-header">
+            <h4>Landing Page</h4>
+            <div class="price">
+              <span class="currency">$</span>
+              <span class="amount">80</span>
+              <span class="period">usd</span>
+            </div>
+            <p>Para negocios que necesitan presencia rápida en internet</p>
+          </div>
+          <ul class="pricing-features">
+            <li><i class="fas fa-check"></i> 1 página</li>
+            <li><i class="fas fa-check"></i> Información del negocio</li>
+            <li><i class="fas fa-check"></i> Botón de WhatsApp</li>
+            <li><i class="fas fa-check"></i> Formulario de contacto</li>
+            <li><i class="fas fa-check"></i> Mapa de ubicación</li>
+            <li><i class="fas fa-check"></i> Diseño optimizado</li>
+            <li><i class="fas fa-bolt"></i> Entrega rápida</li>
+          </ul>
+          <a href="https://wa.me/598098808998?text=Hola%20Impulso%20Web%2C%20me%20interesa%20el%20Plan%20Landing%20Page." class="btn-pricing">Elegir Plan</a>
         </div>
-        <div class="form-group">
-          <label>WhatsApp / Teléfono</label>
-          <input type="tel" name="telefono" placeholder="099 123 456" required>
-        </div>
-        <div class="form-group">
-          <label>Email Corporativo</label>
-          <input type="email" name="email" placeholder="hola@tunegocio.com" required>
-        </div>
-        <div class="form-group">
-            <label>Mensaje (Opcional)</label>
-            <textarea name="mensaje" placeholder="Contanos sobre tu proyecto..." style="width:100%; border-radius:10px; border:1px solid #eee; padding:1rem; height:100px; font-family:inherit;"></textarea>
-        </div>
-        <button type="submit" class="btn-hero" style="width:100%; border:none; cursor:pointer">Enviar solicitud</button>
-      </form>
-    </div>
-  </div>
 
-  <!-- MODAL SOBRE NOSOTROS -->
-  <div class="cart-modal" id="aboutModal">
-    <div class="cart-content">
-      <span class="close-btn" id="closeAbout">&times;</span>
-      <h2>Impulso Web</h2>
-      <div class="about-text">
-        <p><strong>Transformamos ideas en realidades digitales.</strong></p>
-        <p>Somos un equipo apasionado por la tecnología y el diseño, enfocado en brindar soluciones web que no solo se vean bien, sino que funcionen de manera excelente.</p>
-        <p>Nuestra misión es empoderar a los negocios locales con herramientas digitales de primer nivel.</p>
-        <br>
-        <p><i class="fas fa-map-marker-alt"></i> Rocha, Uruguay</p>
-        <p><i class="fas fa-check-circle"></i> Disponibilidad para proyectos en todo el mundo.</p>
+        <!-- PLAN WEB PROFESIONAL -->
+        <div class="pricing-card featured reveal">
+          <div class="popular-badge">Recomendado</div>
+          <div class="pricing-header">
+            <h4>Web Profesional</h4>
+            <div class="price">
+              <span class="currency">$</span>
+              <span class="amount">120</span>
+              <span class="period">usd</span>
+            </div>
+            <p>Para negocios que quieren mostrar todos sus servicios</p>
+          </div>
+          <ul class="pricing-features">
+            <li><i class="fas fa-check"></i> Inicio + Servicios + Sobre nosotros</li>
+            <li><i class="fas fa-check"></i> Galería de trabajos</li>
+            <li><i class="fas fa-check"></i> Contacto y Formulario</li>
+            <li><i class="fas fa-check"></i> Botón de WhatsApp directo</li>
+            <li><i class="fas fa-check"></i> Diseño 100% Responsive</li>
+            <li><i class="fas fa-check"></i> SEO Básico</li>
+            <li><i class="fas fa-headset"></i> Soporte inicial</li>
+          </ul>
+          <a href="https://wa.me/598098808998?text=Hola%20Impulso%20Web%2C%20me%20interesa%20el%20Plan%20Web%20Profesional." class="btn-pricing">Elegir Plan</a>
+        </div>
+
+        <!-- PLAN CATÁLOGO ONLINE -->
+        <div class="pricing-card reveal">
+          <div class="pricing-header">
+            <h4>Catálogo Online</h4>
+            <div class="price">
+              <span class="currency">$</span>
+              <span class="amount">160</span>
+              <span class="period">usd</span>
+            </div>
+            <p>Para negocios que quieren mostrar productos</p>
+          </div>
+          <ul class="pricing-features">
+            <li><i class="fas fa-check"></i> Catálogo completo</li>
+            <li><i class="fas fa-check"></i> Fotos y descripciones</li>
+            <li><i class="fas fa-check"></i> Botón de WhatsApp por producto</li>
+            <li><i class="fas fa-check"></i> Panel para agregar productos</li>
+            <li><i class="fas fa-check"></i> Diseño responsive</li>
+            <li><i class="fas fa-check"></i> Gestión de categorías</li>
+          </ul>
+          <a href="https://wa.me/598098808998?text=Hola%20Impulso%20Web%2C%20me%20interesa%20el%20Plan%20Catálogo%20Online." class="btn-pricing">Elegir Plan</a>
+        </div>
+
+        <!-- PLAN TIENDA ONLINE -->
+        <div class="pricing-card reveal">
+          <div class="pricing-header">
+            <h4>Tienda Online</h4>
+            <div class="price">
+              <span class="currency">$</span>
+              <span class="amount">180</span>
+              <span class="period">usd</span>
+            </div>
+            <p>Para vender por internet las 24 horas</p>
+          </div>
+          <ul class="pricing-features">
+            <li><i class="fas fa-check"></i> Carrito de compras</li>
+            <li><i class="fas fa-check"></i> Pagos online configurados</li>
+            <li><i class="fas fa-check"></i> Panel de administración total</li>
+            <li><i class="fas fa-check"></i> WhatsApp integrado</li>
+            <li><i class="fas fa-graduation-cap"></i> Capacitación de uso</li>
+            <li><i class="fas fa-rocket"></i> Optimización de ventas</li>
+          </ul>
+          <a href="https://wa.me/598098808998?text=Hola%20Impulso%20Web%2C%20me%20interesa%20el%20Plan%20Tienda%20Online." class="btn-pricing">Elegir Plan</a>
+        </div>
+
+        <!-- PLAN MANTENIMIENTO WEB -->
+        <div class="pricing-card reveal">
+          <div class="pricing-header">
+            <h4>Mantenimiento</h4>
+            <div class="price">
+              <span class="currency">$</span>
+              <span class="amount">20</span>
+              <span class="period">/ mes</span>
+            </div>
+            <p>Para negocios que quieren delegar la administración</p>
+          </div>
+          <ul class="pricing-features">
+            <li><i class="fas fa-check"></i> Cambios de texto e imágenes</li>
+            <li><i class="fas fa-check"></i> Actualizaciones de sistema</li>
+            <li><i class="fas fa-check"></i> Copias de seguridad periódicas</li>
+            <li><i class="fas fa-check"></i> Soporte técnico prioritario</li>
+            <li><i class="fas fa-check"></i> Optimización de rendimiento</li>
+            <li><i class="fas fa-shield-alt"></i> Seguridad monitoreada</li>
+          </ul>
+          <a href="https://wa.me/598098808998?text=Hola%20Impulso%20Web%2C%20me%20interesa%20el%20Plan%20de%20Mantenimiento." class="btn-pricing">Elegir Plan</a>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 
+  <!-- NOSOTROS -->
+  <section class="nosotros-section" id="nosotros">
+    <div class="nosotros-container">
+      <div class="nosotros-content reveal">
+        <span class="section-tag">Sobre Nosotros</span>
+        <h3 class="section-title">Transformamos ideas en realidades digitales</h3>
+        <p class="nosotros-desc">Somos un equipo apasionado por la tecnología y el diseño, enfocado en brindar soluciones web que no solo se vean bien, sino que funcionen de manera excelente.</p>
+        <p class="nosotros-desc">Nuestra misión es empoderar a los negocios locales con herramientas digitales de primer nivel, combinando experiencia técnica con un enfoque cercano y personalizado.</p>
+        <div class="nosotros-points">
+          <div class="nosotros-point">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Rocha, Uruguay — disponibles para proyectos en todo el mundo</span>
+          </div>
+          <div class="nosotros-point">
+            <i class="fas fa-handshake"></i>
+            <span>Atención personalizada de principio a fin</span>
+          </div>
+          <div class="nosotros-point">
+            <i class="fas fa-headset"></i>
+            <span>Soporte continuo post-lanzamiento</span>
+          </div>
+        </div>
+        <a href="https://wa.me/598098808998" target="_blank" class="btn-hero" style="margin-top: 2rem;">
+          <i class="fab fa-whatsapp"></i> Conversemos sobre tu proyecto
+        </a>
+      </div>
+      <div class="nosotros-visual reveal">
+        <div class="nosotros-card">
+          <div class="nosotros-card-icon"><i class="fas fa-laptop-code"></i></div>
+          <h4>Desarrollo Full Stack</h4>
+          <p>Dominamos frontend y backend para crear soluciones completas.</p>
+        </div>
+        <div class="nosotros-card">
+          <div class="nosotros-card-icon"><i class="fas fa-paint-brush"></i></div>
+          <h4>Diseño Moderno</h4>
+          <p>Interfaces que impactan y generan confianza desde el primer vistazo.</p>
+        </div>
+        <div class="nosotros-card">
+          <div class="nosotros-card-icon"><i class="fas fa-chart-line"></i></div>
+          <h4>Orientados a Resultados</h4>
+          <p>Cada decisión de diseño está pensada para convertir visitantes en clientes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
   <footer id="contacto">
     <div class="footer-grid">
         <div class="footer-info">
             <img src="assets/impulso_logo.png" alt="Impulso Web Logo" class="footer-logo">
             <p>Expertos en desarrollo web y estrategias digitales para negocios que buscan el siguiente nivel.</p>
             <div class="social-links">
-                <a href="https://www.instagram.com/accounts/onetap/" target="_blank"><i class="fab fa-instagram"></i></a>
-                <a href="https://www.facebook.com/profile.php?id=61578539038471" target="_blank"><i class="fab fa-facebook"></i></a>
-                <a href="https://www.linkedin.com/feed/" target="_blank"><i class="fab fa-linkedin"></i></a>
-                <a href="https://wa.me/598098808998" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.instagram.com/accounts/onetap/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=61578539038471" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.linkedin.com/feed/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://wa.me/598098808998" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
             </div>
         </div>
         <div class="footer-links">
@@ -192,32 +321,34 @@
             <ul>
                 <li><a href="#">Inicio</a></li>
                 <li><a href="#servicios">Servicios</a></li>
-                <li><a href="#">Portafolio</a></li>
-                <li><a href="#">Contacto</a></li>
+                <li><a href="#proceso">Proceso</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
             </ul>
         </div>
         <div class="footer-links">
             <h4>Contacto</h4>
             <ul>
-                <li><a href="mailto:webimpulso.uy@gmail.com">webimpulso.uy@gmail.com</a></li>
+                <li><a href="mailto:webimpulso.uy@gmail.com"><i class="fas fa-envelope"></i> webimpulso.uy@gmail.com</a></li>
                 <li><a href="tel:598098808998"><i class="fab fa-whatsapp"></i> +598 98 808 998</a></li>
                 <li><a href="https://www.instagram.com/accounts/onetap/" target="_blank"><i class="fab fa-instagram"></i> impulsoweb.uy</a></li>
                 <li><a href="https://www.facebook.com/profile.php?id=61578539038471" target="_blank"><i class="fab fa-facebook"></i> impulsoweb.uy</a></li>
             </ul>
         </div>
     </div>
-    
+    <div class="copyright-bar">
+      <span>&copy; 2025 Impulso Web. Todos los derechos reservados.</span>
+      <span>Hecho con <i class="fas fa-heart" style="color: var(--primary);"></i> en Uruguay</span>
+    </div>
   </footer>
 
+  <!-- WhatsApp Float -->
   <div class="whatsapp-contact-container">
-    <a href="https://wa.me/598098808998?text=Hola,%20me%20gustar%C3%ADa%20solicitar%20una%20demo%20gratuita" target="_blank" class="btn-whatsapp-direct">
+    <a href="https://wa.me/598098808998" target="_blank" class="btn-whatsapp-direct" aria-label="WhatsApp">
       <i class="fab fa-whatsapp"></i>
     </a>
   </div>
 
   <script src="js/products.js"></script>
-  <script src="js/cart.js"></script>
-  <script src="js/ui.js"></script>
   <script src="js/features.js"></script>
 </body>
 
